@@ -1,6 +1,6 @@
 # SilkNest
 
-**Every copy, on your Mac and your phone. A clipboard manager for Mac, with a spider.**
+**Share screenshots and PDFs without the private parts. On your Mac, nothing uploaded.**
 
 [![Latest release](https://img.shields.io/github/v/release/shxwat/silknest?label=release&color=f2b33d)](https://github.com/shxwat/silknest/releases/latest)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-0d1b36)
@@ -9,7 +9,7 @@
 ![Price: free](https://img.shields.io/badge/price-free-2f9e5b)
 
 > [!IMPORTANT]
-> **Your clipboard is yours.**
+> **Your screenshots and copies are yours.**
 > - 🔒 **Stays on your Mac.** History, screenshots, text read from images and notes stay on it. No account, no ads. The one exception is Sync (Pro, off until you turn it on): new copies are then encrypted on your device before they leave it.
 > - 🛡️ **Encrypted on disk.** AES-256-GCM with a key made on your Mac; owner-only and kept out of Time Machine.
 > - 🙈 **Secrets are never saved.** Password-manager and concealed copies are never written to disk. API keys, tokens, card numbers and one-time codes (also inside screenshots) are masked, kept in memory only and gone after two minutes.
@@ -17,21 +17,35 @@
 > - 🌐 **Few, documented network calls:** the update check to `silknest.app`; (Pro) license activation and removal with Dodo Payments, which send just your key; and, only if you turn Sync on, encrypted copies through SilkNest's relay, which keeps them at most 7 days and keeps no key.
 > - 🆓 **Free, with an open-source core** (GPL-3.0). SilkNest Pro is an optional one-time upgrade.
 
-A small 3D spider lives on your desktop. Copy anything — text, links, code, files, images, screenshots —
-and it catches it, wraps it in silk and carries it to its nest in the corner. Press **⇧⌘Space** and the
-Nest spreads out with everything you copied; pick something and it is pasted where you were typing.
+Take a screenshot and SilkNest covers the emails, phone numbers, API keys, card numbers, Aadhaar and PAN
+numbers, IP addresses, faces and QR codes in it before you paste it anywhere. The clean copy is already on
+your clipboard; click the card if you want the original. Drop in a folder of screenshots or a bank-statement
+PDF and get clean copies back. Apple's text recognition does the reading, on your Mac.
 
-The spider is also a desk pet: it levels up as it catches your copies, spins a web through focus sessions
-and reminds you to take a break.
+Claude Code, Codex, Cursor and other AI apps can use SilkNest over MCP: they search what you copied and
+clean files for you, after you allow each one, and see tags like `[email]` instead of your private details.
 
-With **SilkNest Pro** ($12 once, no subscription) your copies reach your phone and your other Macs (scan a QR
-code; no phone app needed), Smart Paste cleans links and turns spreadsheet rows into Markdown or CSV as you
-paste, and search finds the words inside your screenshots.
+A small 3D spider does the work. It lives on your desktop, catches everything you copy and keeps it in the
+Nest (**⇧⌘Space**). Don't want to see it? Turn it off and SilkNest works quietly.
+
+With **SilkNest Pro** ($12 once, no subscription) you clean any number of files, your copies reach your
+phone and your other Macs, and Ask Silk rewrites a copy with Apple Intelligence or the Claude or ChatGPT
+plan you already pay for.
 
 ![⇧⌘Space: silk shoots from the spider and the Nest unfolds with everything you copied](docs/silk-shot.gif)
 
 ## Features
 
+- **Clean screenshots as you take them** — emails, phone numbers, names, addresses, API keys and tokens,
+  passwords, card numbers, one-time codes, Aadhaar, PAN, UPI IDs, IFSC and account numbers, IP addresses,
+  internal host names, faces, QR codes and barcodes go under frosted glass. Your own words too.
+- **PDFs and folders at once** — menu bar → Clean Screenshots…, or right-click a file in Finder → Services →
+  Clean with SilkNest. PDF pages with something covered are flattened, so the text can't be copied back out.
+  Free cleans 3 files a day; Pro cleans any number.
+- **Yo-yo paste (⌃⌘V)** — the spider drops your latest copies on a thread. Screenshots arrive under glass:
+  ↩ pastes the clean one, Tab shows the original. A screenshot is never pasted before it's checked.
+- **Your AI apps (MCP)** — Claude Code, Codex, Claude, Cursor, VS Code and Windsurf can search your copies,
+  clean files and copy text for you, after you allow each app once. Secrets are never shared.
 - **Compact Nest** — opens in the middle of the screen you're looking at (about 60% of it), over
   full-screen apps too. Type to search, ↩ to paste, ⇧↩ to paste as plain text, 1–9 for the newest.
 - **Your latest 200 clips, or 1,000 with Pro** (plus everything you pin) — the web shows one page at a time;
@@ -53,7 +67,7 @@ paste, and search finds the words inside your screenshots.
   follows your pointer, wiggles after a burst of copies and dozes on a thread when you leave it alone.
   Every animation respects Reduce Motion, and it rests at about 1% CPU.
 - **Desk pet** — seven levels from Hatchling to Legend, 15/25/50-minute focus sessions with a web that
-  grows as you work, and break reminders (every 45 minutes by default).
+  grows as you work, and break reminders (off by default).
 - **Small extras** — drag items out to any app, drop files on the spider, uninstall from Settings.
 
 ### SilkNest Pro ($12 once)
@@ -77,6 +91,7 @@ keep the 1,000-copy history for free.
 
 | Shortcut | What it does |
 |---|---|
+| ⌃⌘V | Yo-yo paste: your latest copies, screenshots clean |
 | ⇧⌘Space | Open / close the Nest |
 | ↩ / ⇧↩ | Paste the selected item / as plain text |
 | 1 – 9 | Paste that item (with an empty search) |
@@ -117,6 +132,8 @@ SilkNest is **not notarized by Apple yet**, so macOS blocks the first launch:
 1. Open SilkNest once; macOS says it can't be checked. Click **Done**.
 2. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to SilkNest.
 3. Confirm with your password. From then on it opens normally.
+
+![Open Anyway: click Done, then Open Anyway in System Settings, then confirm with your password](docs/open-anyway.gif)
 
 **Why not notarized?** Notarization requires a paid Apple Developer ID ($99 a year). SilkNest is a free
 project and doesn't have one yet. Instead, releases are signed with a permanent self-signed
